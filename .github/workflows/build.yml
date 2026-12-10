@@ -28,3 +28,13 @@ jobs:
           name: app
           path: build/*.bin
           if-no-files-found: error
+
+  # The app's pure C, compiled and run on the host: no ESP-IDF, so it needs
+  # only the runner's own compiler, and runs alongside the build.
+  host-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Host tests
+        run: sh test/run.sh

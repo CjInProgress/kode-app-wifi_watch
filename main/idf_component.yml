@@ -11,10 +11,10 @@ dependencies:
   kodediy/kode:
     git: https://github.com/kodediy/kode-sdk.git
     path: components/kode
-    version: v0.1.1
+    version: v0.1.6
   ## LVGL on the glass from this app's own Active Object, at the same version.
   ## It brings the UI kit, kui, and LVGL with it.
   kodediy/kscreen:
     git: https://github.com/kodediy/kode-sdk.git
     path: components/kscreen
-    version: v0.1.1
+    version: v0.1.6
