@@ -5,8 +5,10 @@
  *
  * Receive only. The app asks AO_Radio for the frames the C5 hears on one
  * channel (kode_sys_wifi_frames()) and, now and then, for a scan
- * (kode_sys_wifi_scan()), which is how it learns the networks' names: a
- * frame's record carries only the first 8 bytes after its MAC header. It
+ * (kode_sys_wifi_scan()), which is how it learns the networks' names: the
+ * detector reads the first 8 bytes after a frame's MAC header, all a C5
+ * older than kode-sdk v0.1.6's 48-byte head sends, and the name is not in
+ * them. It
  * never sends a frame of its own. Every decision about an attack is in
  * ww_detect.c, which has no SDK call and is tested on the host.
  */
@@ -67,7 +69,7 @@ _Static_assert(APP_QUEUE_LEN >= (KQP_AO_QUEUE_LEN + KODE_SYS_LIST_FREE_SLOTS + K
 #define APP_MS_PER_S        1000U    /**< Milliseconds in a second.                         */
 
 _Static_assert(APP_ROWS_MAX <= WW_ALERT_MAX, "the glass lists no more than the detector keeps");
-_Static_assert(WW_HEAD_LEN == KWIFI_FRAME_HEAD_LEN, "the detector reads the head the SDK carries");
+_Static_assert(WW_HEAD_LEN <= KWIFI_FRAME_HEAD_LEN, "the detector reads no more of the head than the SDK carries");
 _Static_assert(WW_ADDR_LEN == KWIFI_FRAME_ADDR_LEN, "the detector's addresses are the SDK's");
 _Static_assert(WW_FC_LEN == KWIFI_FRAME_FC_LEN, "the detector's frame control is the SDK's");
 _Static_assert(WW_SSID_MAX == KODE_SYS_WIFI_SSID_MAX, "a scan's name fits the detector's");

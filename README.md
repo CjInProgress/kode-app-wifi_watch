@@ -51,7 +51,7 @@ The screen shows the status lamp (green all clear, yellow a warning, red an aler
 
 ## Building
 
-ESP-IDF v6.1, and the SDK pinned in `main/idf_component.yml` (v0.1.1):
+ESP-IDF v6.1, and the SDK pinned in `main/idf_component.yml` (v0.1.6):
 
 ```bash
 idf.py build
